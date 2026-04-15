@@ -1,0 +1,191 @@
+/* ------------------------------
+   GLOBAL PAGE STYLES
+--------------------------------*/
+.nav-bar {
+    background-color: #bf360c;
+    padding: 15px 5%;
+    /* This enables the alignment tools */
+    display: flex;
+    /* This ensures it spans the full width of the screen */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nav-bar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* This pushes ONLY the Game Page link to the right side */
+.game-link {
+    margin-left: auto;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    /* Added fixed attachment so gradient doesn't repeat awkwardly */
+    background: linear-gradient(#fbe9e7, #ffccbc);
+    background-attachment: fixed; 
+    min-height: 100vh;
+    color: #3e2723;
+    line-height: 1.6;
+}
+
+/* Targeting main sections instead of EVERY div.
+   This prevents layout "shrinking" when divs are nested.
+*/
+.header, .image-section, .lists-section, 
+.video-section, .tableau-section {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+/* ------------------------------
+   NAV BAR
+--------------------------------*/
+.nav-bar {
+    background-color: #bf360c;
+    padding: 15px 5%; /* Use percentage padding for alignment */
+    width: 100%;
+    box-sizing: border-box; /* Ensures padding doesn't add to width */
+}
+
+.nav-bar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    display: inline-block;
+}
+
+.nav-bar a:hover {
+    text-decoration: underline;
+    opacity: 0.9;
+}
+
+/* ------------------------------
+   HEADER SECTION
+--------------------------------*/
+.header {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    box-sizing: border-box;
+}
+
+.header h1 {
+    margin: 0 0 10px 0;
+    color: #bf360c;
+    font-size: 2.5rem;
+}
+
+/* ------------------------------
+   IMAGE SECTION
+--------------------------------*/
+.image-section img {
+    display: block; /* Removes tiny bottom gap */
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ------------------------------
+   LISTS SECTION
+--------------------------------*/
+.lists-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    box-sizing: border-box;
+}
+
+.lists-section h2 {
+    color: #bf360c;
+    margin-top: 0;
+}
+
+ol {
+    padding-left: 25px;
+}
+
+ol li {
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+ul li {
+    font-weight: normal;
+    margin: 6px 0;
+    font-size: 1rem;
+}
+
+/* ------------------------------
+   VIDEO SECTION
+--------------------------------*/
+.video-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.video-section iframe {
+    width: 100%;
+    max-width: 700px;
+    /* Maintain 16:9 aspect ratio if possible via your HTML */
+    border-radius: 8px;
+    border: none;
+}
+
+/* ------------------------------
+   TABLEAU SECTION
+--------------------------------*/
+.tableau-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    overflow: hidden; /* Keeps embed within rounded corners */
+}
+
+.tableau-section h2 {
+    text-align: center;
+    color: #bf360c;
+}
+
+/* ------------------------------
+   ANCHOR LINK (Footer area)
+--------------------------------*/
+.anchor-section {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.anchor-section a {
+    color: #bf360c;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px 20px;
+    border: 2px solid #bf360c;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.anchor-section a:hover {
+    background: #bf360c;
+    color: white;
+    text-decoration: none;
+}

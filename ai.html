@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flappy Bird Clone</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: white;
+        font-family: Arial, sans-serif;
+        user-select: none;
+    }
+
+    #gameCanvas {
+        display: block;
+        margin: 0 auto;
+        background: black;
+    }
+
+    #score {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 40px;
+        color: white;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px black;
+        z-index: 10;
+    }
+
+    #gameOver {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.8);
+        padding: 30px;
+        border-radius: 15px;
+        color: white;
+        text-align: center;
+        display: none;
+        z-index: 20;
+    }
+
+    .btn {
+        background: #bf360c;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+        margin: 10px 5px;
+    }
+
+    .btn:hover {
+        background: #ff5722;
+    }
+
+    .scratch-link {
+        background: #ffffff;
+        color: #333;
+    }
+
+    .scratch-link:hover {
+        background: #f0f0f0;
+    }
+</style>
+</head>
+<body>
+
+<div id="score">0</div>
+
+<div id="gameOver">
+    <h1 style="margin-top:0">GAME OVER</h1>
+    <p id="finalScore">Score: 0</p>
+    <button class="btn" onclick="startReset()">Retry</button>
+    <br>
+    <a href="index.html" class="btn scratch-link">Back to Lebron James Page</a>
+</div>
+
+<canvas id="gameCanvas" width="400" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let bird = { x: 80, y: 250, width: 30, height: 30, velocity: 0 };
+let gravity = 0.5;
+let jumpStrength = -8;
+
+let pipes = [];
+let pipeWidth = 60;
+let pipeGap = 150;
+let pipeSpeed = 2;
+
+let score = 0;
+let gameRunning = true;
+let frameCount = 0;
+
+function startReset() {
+    resetGame();
+    update();
+}
+
+function resetGame() {
+    bird.y = 250;
+    bird.velocity = 0;
+    pipes = [];
+    score = 0;
+    frameCount = 0;
+    gameRunning = true;
+    document.getElementById("score").textContent = score;
+    document.getElementById("gameOver").style.display = "none";
+}
+
+function createPipe() {
+    let topHeight = Math.random() * 250 + 50;
+    let bottomY = topHeight + pipeGap;
+
+    pipes.push({
+        x: canvas.width,
+        topHeight: topHeight,
+        bottomY: bottomY
+    });
+}
+
+function update() {
+    if (!gameRunning) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    bird.velocity += gravity;
+    bird.y += bird.velocity;
+
+    ctx.fillStyle = "yellow";
+    ctx.fillRect(bird.x, bird.y, bird.width, bird.height);
+
+    frameCount++;
+    if (frameCount % 90 === 0) createPipe();
+
+    for (let i = pipes.length - 1; i >= 0; i--) {
+        let p = pipes[i];
+        p.x -= pipeSpeed;
+
+        ctx.fillStyle = "green";
+        ctx.fillRect(p.x, 0, pipeWidth, p.topHeight);
+        ctx.fillRect(p.x, p.bottomY, pipeWidth, canvas.height - p.bottomY);
+
+        if (p.x + pipeWidth === bird.x) {
+            score++;
+            document.getElementById("score").textContent = score;
+        }
+
+        if (p.x + pipeWidth < 0) pipes.splice(i, 1);
+
+        if (
+            bird.x < p.x + pipeWidth &&
+            bird.x + bird.width > p.x &&
+            (bird.y < p.topHeight || bird.y + bird.height > p.bottomY)
+        ) {
+            endGame();
+        }
+    }
+
+    if (bird.y + bird.height > canvas.height || bird.y < 0) {
+        endGame();
+    }
+
+    if(gameRunning) requestAnimationFrame(update);
+}
+
+function endGame() {
+    gameRunning = false;
+    document.getElementById("finalScore").textContent = "Score: " + score;
+    document.getElementById("gameOver").style.display = "block";
+}
+
+function jump(e) {
+    // Prevent jumping if we click the buttons
+    if (e.target.tagName === "BUTTON" || e.target.tagName === "A") return;
+    
+    if (gameRunning) {
+        bird.velocity = jumpStrength;
+    }
+}
+
+document.addEventListener("mousedown", jump);
+
+// Start game
+update();
+</script>
+
+</body>
+</html>
